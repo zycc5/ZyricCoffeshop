@@ -1452,10 +1452,22 @@ section, .hero {
 .footer { 
     background: #1a221c; /* Deep Forest */
     color: #ffffff; 
-    padding: 40px 10% 20px; 
-    margin-top: auto; 
+    padding: 30px 10% 20px; 
+    
+    /* --- FIXED POSITION LOGIC --- */
+    position: fixed; /* Naka-lock sa viewport */
+    bottom: 0;      /* Nakadikit sa pinaka-ilalim */
+    left: 0;        /* Start mula sa kaliwa */
+    width: 100%;    /* Stretch hanggang kanan */
+    z-index: 100;   /* Siguradong nasa ibabaw ng ibang content */
+    
     display: block;
-    width: 100%;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2); /* Kaunting anino para sa depth */
+}
+
+/* Magdagdag ng padding sa body para hindi matakpan ng fixed footer ang huling part ng content mo */
+body {
+    padding-bottom: 200px; /* Adjust base sa height ng footer mo */
 }
 
 .footer-grid { 
@@ -1464,61 +1476,79 @@ section, .hero {
     gap: 20px; 
     text-align: center; 
     border-bottom: 1px solid rgba(255,255,255,0.05); 
-    padding-bottom: 20px; 
+    padding-bottom: 15px; 
 }
 
-/* Label Style: WordPress Editorial Look */
+/* Label Style */
 .f-label { 
     font-family: 'Oswald', sans-serif; 
-    letter-spacing: 2px; /* Dinalasan ang gap para mas readable kahit maliit */
-    color: var(--sage); 
-    margin-bottom: 8px; /* Tamang distansya sa info */
+    letter-spacing: 2px; 
+    color: #a3b18a; /* Sage Green */
+    margin-bottom: 8px; 
     display: block; 
-    font-size: 10px; /* Mas pormal na maliit na font */
+    font-size: 10px; 
     text-transform: uppercase;
     font-weight: 500;
 }
 
 /* Content Text */
-.footer-grid p, 
-.footer-grid span {
-    font-size: 13px;
-    line-height: 1.6; /* Mas relax na line-height para sa readability */
+.footer-grid p {
+    font-size: 12px;
+    line-height: 1.4; 
     opacity: 0.7;
     font-family: 'Inter', sans-serif;
     margin: 0;
-    transition: opacity 0.3s ease;
 }
 
-/* Hover Effect para sa interactivity */
-.footer-grid p:hover {
+/* Social Links & Copyright Area */
+.footer-bottom { 
+    padding-top: 15px; 
+    display: flex;
+    justify-content: space-between; /* Hiwalay ang socials at copyright */
+    align-items: center;
+}
+
+.f-socials a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10px;
+    margin: 0 10px;
+    opacity: 0.5;
+    font-family: 'Oswald', sans-serif;
+    transition: 0.3s;
+}
+
+.f-socials a:hover {
     opacity: 1;
 }
 
-/* Copyright Area */
-.footer-bottom { 
-    padding-top: 20px; 
-    text-align: center; 
+.f-copyright { 
     font-size: 9px; 
     opacity: 0.4; 
     letter-spacing: 2px; 
     font-family: 'Oswald', sans-serif;
     text-transform: uppercase;
+    margin: 0;
 }
 
 /* --- RESPONSIVE FIXES --- */
 @media (max-width: 768px) {
-    .footer-grid { 
-        grid-template-columns: 1fr; 
-        gap: 35px; /* Sapat na gap para sa mobile */
-        padding-bottom: 30px;
+    .footer {
+        position: relative; /* Sa mobile, mas maganda kung hindi fixed para hindi kainin ang maliit na screen */
+        padding: 40px 5% 20px;
     }
     
-    .footer {
-        padding: 50px 5% 30px;
+    body {
+        padding-bottom: 0;
     }
 
-    .f-label {
-        margin-bottom: 5px;
+    .footer-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
     }
 }
