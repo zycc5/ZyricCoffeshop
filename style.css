@@ -1,9 +1,9 @@
 /* --- GLOBAL RESET & THEME --- */
 :root {
-    --bg-color: #F9F7F2;     /* Warm Parchment */
-    --forest: #2C3930;       /* Deep Earth Green */
-    --walnut: #4A3728;       /* Rich Coffee Brown */
-    --sage: #A2AD91;         /* Muted Leaf Accent */
+    --bg-color: #f9fffb;     /* Warm Parchment */
+    --forest: #f9fefa;       /* Deep Earth Green */
+    --walnut: #462a14;       /* Rich Coffee Brown */
+    --sage: #ffffff;         /* Muted Leaf Accent */
     --white: #FFFFFF;
     --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
@@ -15,16 +15,11 @@ html {
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--walnut);
-    font-family: 'Roboto', sans-serif;
-    line-height: 1.7;
-    overflow-x: hidden;
-    min-height: 100vh;
+    background-color: #ffffff; /* Itugma sa dulo ng iyong gradient */
+    margin: 0;
     display: flex;
     flex-direction: column;
 }
-
 /* --- PAGE DISPLAY LOGIC --- */
 /* Itatago nito ang lahat ng sections sa simula */
 section, .hero {
@@ -53,7 +48,7 @@ section, .hero {
 }
 
 .nav-capsule {
-    background: rgba(44, 57, 48, 0.95); 
+    background: rgba(61, 29, 6, 0.95); 
     backdrop-filter: blur(15px);
     width: 90%;
     max-width: 1200px;
@@ -108,7 +103,7 @@ section, .hero {
 
 /* LOGO CIRCLE - FIXED POSITIONING */
 .logo-circle {
-    background: var(--forest);
+    background:  rgba(61, 29, 6, 0.95);
     width: 130px;
     height: 130px;
     border-radius: 50%;
@@ -139,98 +134,125 @@ section, .hero {
 
 
 /* --- HERO SECTION --- */
-/* --- HERO SECTION STABILIZED --- */
-/* --- HERO SECTION ADJUSTED --- */
 .hero {
-    /* Binago mula 100vh para hindi kainin ang buong screen height */
-    min-height: 600px; 
-    height: auto;
-    
+    min-height: 100vh; 
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center; 
-    justify-content: flex-start; 
-    text-align: center;
+    align-items: center;
+    justify-content: space-between; 
     
-    /* Binawasan ang padding-top para tumaas ang content */
-    padding-top: 150px; 
-    padding-bottom: 80px; /* Space sa ilalim bago ang About section */
+    /* Full Viewport Gradient */
+    background: linear-gradient(to bottom, #85481a 0%, #ffffff 100%);
     
-    background: linear-gradient(to bottom, #F9F7F2, #F1EDE9);
-    overflow: visible !important; 
+    padding: 120px 0 0 0; 
+    margin: 0;
+    overflow: hidden;
     position: relative;
 }
 
-.hero-title { 
-    /* Font Change: Serif font para sa classy coffee look */
-    font-family: 'Playfair Display', serif; 
-    
-    /* Sizing: Pinapanatili ang clamp para maganda ang scaling sa widescreen */
-    font-size: clamp(2.2rem, 6vw, 4rem); 
-    font-weight: 800; /* Ginawang mas bold para sa impact */
-    color: var(--forest); 
-    
-    /* Center Alignment */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    flex: 1;
+    padding-top: 60px; 
+    /* Smooth Entrance */
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+/* --- GRADIENT TITLE STYLE --- */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
     text-align: center;
-    line-height: 1.1; 
     
-    /* Positioning: Sinisiguro na nasa gitna ng screen */
-    margin: 0 auto 30px auto; 
+    /* Deep Luxe Gradient */
+    background: linear-gradient(135deg, #341304 0%, #522d06 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    max-width: 900px;
+    margin: 0 auto;
     display: block;
-    width: 100%;
-    max-width: 800px; /* Nilimitahan ang lapad para hindi masyadong mahaba ang text */
-    
-    /* Smooth entrance animation */
-    letter-spacing: -1px; 
-    z-index: 1;
+    padding: 10px 0;
 }
 
-/* Container para sa images */
+.hero-subtitle {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 5px;
+    color: #1b2621;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.hero-est {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+/* --- CUP WRAPPER & ASSETS --- */
 .cup-wrapper {
-    position: relative;
     width: 100%;
-    max-width: 1100px; /* Nilakihan para sa wider spacing */
-    margin: 40px auto 0;
+    max-width: 1100px;
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: 500px;
+    align-items: flex-end; /* Nakadikit sa base */
+    margin-top: auto; 
+    position: relative;
+    margin-bottom: -5px; /* Alisin ang pixel gap sa ilalim */
 }
 
-/* LAHAT NG IMAGES (Main at Side) */
-.main-cup, .side-float {
-    z-index: 10; /* Pare-pareho na silang index 10 */
-    filter: drop-shadow(0 30px 50px rgba(44,57,48,0.2));
-}
-
-/* MAIN CUP (GITNA) */
 .main-cup {
-    width: clamp(280px, 35vw, 420px); 
+    /* Ginawang dynamic ang laki */
+    max-height: 100vh; 
+    width: auto;
+    object-fit: contain;
+    z-index: 10;
+   margin-top: 10%;
+    /* DAGDAG: Itinaas nang kaunti (20px) mula sa bottom anchor */
+
+    
+    /* Pinanatili ang floating animation */
     animation: floatMain 6s ease-in-out infinite;
-    position: relative; /* Nagpapanatili ng space sa gitna */
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+    
+    /* Siguraduhin na centered ito */
+    position: relative;
 }
 
-/* SIDE IMAGES (LEFT & RIGHT) */
 .side-float {
-    position: absolute; /* Hindi nakakaabala sa gitna */
-    width: clamp(150px, 20vw, 250px);
+    position: absolute;
+    max-height: 100vh;
+    object-fit: contain;
+    z-index: 5;
+    opacity: 0.9;
 }
 
-/* LEFT SIDE (Pitcher) */
 .left-side {
-    left: 2%; /* Distansya sa kaliwa */
-    top: 5%;
+    left: 2%; 
     animation: floatLeft 7s ease-in-out infinite;
 }
 
-/* RIGHT SIDE (Glass) */
 .right-side {
-    right: 2%; /* Distansya sa kanan */
-    top: 20%;
+    right: 2%; 
     animation: floatRight 8s ease-in-out infinite;
 }
 
-/* --- ANIMATIONS (Smooth & Independent) --- */
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 @keyframes floatMain {
     0%, 100% { transform: translateY(0); }
@@ -239,20 +261,25 @@ section, .hero {
 
 @keyframes floatLeft {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-35px) rotate(2deg); } /* Mas mataas na float */
+    50% { transform: translateY(-35px) rotate(2deg); }
 }
 
 @keyframes floatRight {
     0%, 100% { transform: translateY(0) rotate(2deg); }
-    50% { transform: translateY(-30px) rotate(-3deg); } /* Mas mataas na float */
+    50% { transform: translateY(-30px) rotate(-3deg); }
 }
 
-/* Mobile Fix: Itago ang side images kapag sobrang liit ng screen */
-@media (max-width: 768px) {
-    .side-float {
-        display: none;
-    }
+/* Responsive Fix */
+@media (max-width: 1000px) {
+    .side-float { display: none; }
+    .hero { padding-top: 400px; }
 }
+
+
+
+
+
+
 
 /* --- ABOUT SECTION: THE MINIMALIST NOTE --- */
 /* --- ABOUT SECTION: THE MINIMALIST NOTE --- */
@@ -594,7 +621,7 @@ section, .hero {
 /* --- GALLERY SECTION RESET --- */
 .gallery-section { 
     padding: 120px 0 0; 
-    background: #1F3D2B; /* Forest Green */
+    background: #855e45; /* Forest Green */
     color: #ffffff;
     overflow: hidden;
     position: relative;
